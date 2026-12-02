@@ -1,0 +1,1 @@
+@media print{header,nav,footer,button,.wa-float,.whatsapp-float,.skip{display:none!important}body,main,.wrap{background:white!important;color:black!important;max-width:none!important;width:auto!important}a{color:black!important}article,section{break-inside:auto}h1,h2,h3{break-after:avoid}img{max-width:100%}details{break-inside:avoid}}
