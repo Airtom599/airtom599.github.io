@@ -1,0 +1,24 @@
+ATUALIZACAO 3 - TAG DIRETA DO GOOGLE ANALYTICS (G-B5NW0JVVVN)
+==============================================================
+
+Este ZIP troca o contador anterior pela tag direta do Google
+Analytics. E o mesmo procedimento de antes.
+
+No Termux, dentro da pasta do repositorio (airtom599.github.io):
+
+1) Baixe este ZIP no celular e descompacte:
+   unzip -o ~/storage/downloads/site-alteracoes-gtag.zip
+
+   (Se descompactou em ~/downloads, copie para o repositorio:)
+   cp ~/downloads/*.html airtom599.github.io/
+   cd airtom599.github.io
+
+2) Confira, grave e envie:
+   git add -A
+   git commit -m "Tag direta do Google Analytics"
+   git push
+
+3) Depois de subir, abra o site no celular e confira no app do
+   Google Analytics em "Tempo real" - sua visita tem que aparecer.
+   O aviso "coleta de dados nao esta ativa" some quando o primeiro
+   acesso chegar (pode levar alguns minutos).
