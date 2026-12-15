@@ -61,14 +61,15 @@ function choose(value){
   preference=value;
   try{localStorage.setItem(key,JSON.stringify({choice:value,until:Date.now()+ttl}));}catch(e){}
   if(value==='aceito')start();else stop();
-  banner.hidden=true;manage.focus();
+  banner.hidden=true;manage.hidden=false;manage.focus({preventScroll:true});
 }
 function el(tag,txt){const e=document.createElement(tag);if(txt)e.textContent=txt;return e;}
-const banner=el('section');
+const banner=el('div');
+banner.setAttribute('role','region');
 banner.className='estatisticas-preferencias';banner.id='estatisticas-preferencias';
 banner.setAttribute('aria-labelledby','estatisticas-titulo');
-const title=el('h2','Estatísticas opcionais de acesso');title.id='estatisticas-titulo';title.tabIndex=-1;
-const desc=el('p','Com sua autorização, usamos o Google Analytics para entender quantas pessoas visitam páginas do portal. Você pode rejeitar sem perder acesso ao conteúdo e alterar sua escolha a qualquer momento.');
+const title=el('h2','Estatísticas de acesso');title.id='estatisticas-titulo';title.tabIndex=-1;
+const desc=el('p','O Google Analytics mede visitas ao portal apenas se você permitir.');
 const policy=el('a','Política de privacidade');policy.href='/privacidade.html';
 const actions=el('div');actions.className='estatisticas-acoes';
 const reject=el('button','Rejeitar estatísticas'),accept=el('button','Aceitar estatísticas');
@@ -76,12 +77,14 @@ for(const b of [reject,accept]){b.type='button';actions.appendChild(b);}
 reject.addEventListener('click',()=>choose('recusado'));accept.addEventListener('click',()=>choose('aceito'));
 banner.append(title,desc,policy,actions);
 banner.hidden=preference!==null;
-const main=document.querySelector('main');
-if(main)main.parentNode.insertBefore(banner,main);else document.body.prepend(banner);
+const area=el('div');area.className='estatisticas-rodape';
+area.appendChild(banner);
 const manage=el('button','Preferências de estatísticas');
 manage.type='button';manage.className='estatisticas-gerenciar';manage.setAttribute('aria-controls',banner.id);
-manage.addEventListener('click',()=>{banner.hidden=false;title.focus();});
-(document.querySelector('footer .wrap')||document.querySelector('footer')||document.body).appendChild(manage);
+manage.hidden=preference===null;
+manage.addEventListener('click',()=>{banner.hidden=false;manage.hidden=true;title.focus();});
+area.appendChild(manage);
+(document.querySelector('footer')||document.body).appendChild(area);
 if(preference==='aceito')start();else clearAnalyticsCookies();
 window.addEventListener('storage',function(e){
   if(e.key!==key&&e.key!==null)return;
@@ -89,6 +92,7 @@ window.addEventListener('storage',function(e){
   if(next===preference)return;
   preference=next;
   banner.hidden=next!==null;
+  manage.hidden=next===null;
   if(next==='aceito')start();else stop();
 });
 })();
