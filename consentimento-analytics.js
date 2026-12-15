@@ -1,4 +1,4 @@
-/* Estatísticas opcionais do portal: nenhum carregamento de gtag antes do aceite. */
+/* Estatísticas de audiência: Google Analytics sem publicidade, com oposição. */
 (function(){
 'use strict';
 const id='G-B5NW0JVVVN', key='portal-estatisticas-v1', ttl=180*24*60*60*1000;
@@ -15,10 +15,10 @@ function read(){
 preference=read();
 window[disabled]=true;
 function eligible(){
-  return !location.search&&!location.hash&&!/(?:^|\/)pesquisa\.html$/i.test(location.pathname);
+  return !navigator.globalPrivacyControl && !['1','yes'].includes(navigator.doNotTrack) && window.doNotTrack!=='1' && !location.search && !location.hash && !/(?:^|\/)(?:pesquisa|atendimento|404|privacidade)\.html$/i.test(location.pathname) && !/^\/calculadoras\//i.test(location.pathname);
 }
 function start(){
-  if(loaded||preference!=='aceito'||!eligible())return;
+  if(loaded||preference==='recusado'||!eligible())return;
   loaded=true;
   window[disabled]=false;
   window.dataLayer=window.dataLayer||[];
@@ -51,48 +51,7 @@ function clearAnalyticsCookies(){
     }
   }catch(e){}
 }
-function stop(){
-  window[disabled]=true;
-  if(loaded&&window.gtag)window.gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-  clearAnalyticsCookies();
-  if(loaded)location.reload();
-}
-function choose(value){
-  preference=value;
-  try{localStorage.setItem(key,JSON.stringify({choice:value,until:Date.now()+ttl}));}catch(e){}
-  if(value==='aceito')start();else stop();
-  banner.hidden=true;manage.hidden=false;manage.focus({preventScroll:true});
-}
-function el(tag,txt){const e=document.createElement(tag);if(txt)e.textContent=txt;return e;}
-const banner=el('div');
-banner.setAttribute('role','region');
-banner.className='estatisticas-preferencias';banner.id='estatisticas-preferencias';
-banner.setAttribute('aria-labelledby','estatisticas-titulo');
-const title=el('h2','Google Analytics opcional');title.id='estatisticas-titulo';title.tabIndex=-1;
-const desc=el('p','O Google Analytics com cookies é opcional. A medição sem cookies da Cloudflare é independente; consulte as opções na política de privacidade.');
-const policy=el('a','Política de privacidade');policy.href='/privacidade.html';
-const actions=el('div');actions.className='estatisticas-acoes';
-const reject=el('button','Rejeitar Google Analytics'),accept=el('button','Aceitar Google Analytics');
-for(const b of [reject,accept]){b.type='button';actions.appendChild(b);}
-reject.addEventListener('click',()=>choose('recusado'));accept.addEventListener('click',()=>choose('aceito'));
-banner.append(title,desc,policy,actions);
-banner.hidden=true;
-const area=el('div');area.className='estatisticas-rodape';
-area.appendChild(banner);
-const manage=el('button','Preferências do Google Analytics');
-manage.type='button';manage.className='estatisticas-gerenciar';manage.setAttribute('aria-controls',banner.id);
-manage.hidden=false;
-manage.addEventListener('click',()=>{banner.hidden=false;manage.hidden=true;title.focus();});
-area.appendChild(manage);
-(document.querySelector('footer')||document.body).appendChild(area);
-if(preference==='aceito')start();else clearAnalyticsCookies();
-window.addEventListener('storage',function(e){
-  if(e.key!==key&&e.key!==null)return;
-  const next=read();
-  if(next===preference)return;
-  preference=next;
-  banner.hidden=true;
-  manage.hidden=false;
-  if(next==='aceito')start();else stop();
-});
+const button=document.querySelector('[data-ga-optout]');
+if(button){function render(){button.textContent=preference==='recusado'?'Reativar Google Analytics':'Desativar Google Analytics';}render();button.addEventListener('click',()=>{preference=preference==='recusado'?'aceito':'recusado';try{localStorage.setItem(key,JSON.stringify({choice:preference,until:Date.now()+ttl}));}catch(e){}if(preference==='recusado'){window[disabled]=true;clearAnalyticsCookies();}render();});}
+if(preference!=='recusado'&&eligible())start();else clearAnalyticsCookies();
 })();
