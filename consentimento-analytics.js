@@ -14,8 +14,12 @@ function read(){
 }
 preference=read();
 window[disabled]=true;
+function browserOptOut(){
+  return navigator.globalPrivacyControl===true || ['1','yes'].includes(navigator.doNotTrack) || window.doNotTrack==='1';
+}
 function eligible(){
-  return !navigator.globalPrivacyControl && !['1','yes'].includes(navigator.doNotTrack) && window.doNotTrack!=='1' && !location.search && !location.hash && !/(?:^|\/)(?:pesquisa|atendimento|404|privacidade)\.html$/i.test(location.pathname) && !/^\/calculadoras\//i.test(location.pathname);
+  // Permite o link público do cartaz; outros parâmetros e fragmentos continuam excluídos.
+  return !browserOptOut() && (!location.search || location.search==='?v=poster') && !location.hash && !/(?:^|\/)(?:pesquisa|atendimento|404|privacidade|index-antigo|index-atualizado)\.html$/i.test(location.pathname) && !/^\/(?:calculadoras|c)\//i.test(location.pathname);
 }
 function start(){
   if(loaded||preference==='recusado'||!eligible())return;
@@ -29,6 +33,7 @@ function start(){
   let ref='';
   try{if(document.referrer)ref=new URL(document.referrer).origin;}catch(e){}
   window.gtag('config',id,{
+    send_page_view:false,
     page_location:location.origin+location.pathname,
     page_referrer:ref,
     allow_google_signals:false,
@@ -36,6 +41,8 @@ function start(){
     cookie_expires:15552000,
     cookie_update:false
   });
+  // Envio explícito único da visualização inicial, sem query string ou fragmento.
+  window.gtag('event','page_view',{send_to:id,page_location:location.origin+location.pathname,page_referrer:ref,page_title:document.title});
   const tag=document.createElement('script');
   tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
   document.head.appendChild(tag);
@@ -52,6 +59,15 @@ function clearAnalyticsCookies(){
   }catch(e){}
 }
 const button=document.querySelector('[data-ga-optout]');
-if(button){function render(){button.textContent=preference==='recusado'?'Reativar Google Analytics':'Desativar Google Analytics';}render();button.addEventListener('click',()=>{preference=preference==='recusado'?'aceito':'recusado';try{localStorage.setItem(key,JSON.stringify({choice:preference,until:Date.now()+ttl}));}catch(e){}if(preference==='recusado'){window[disabled]=true;clearAnalyticsCookies();}render();});}
+const status=document.querySelector('[data-ga-status]');
+if(button){
+  function render(){
+    if(browserOptOut()){button.disabled=true;if(status)status.textContent='Medição bloqueada pelas preferências do navegador.';return;}
+    button.textContent=preference==='recusado'?'Reativar Google Analytics':'Desativar Google Analytics';
+    if(status)status.textContent=preference==='recusado'?'Desativado neste navegador.':'Habilitado nas páginas elegíveis. Acesse a página inicial para testar.';
+  }
+  render();
+  button.addEventListener('click',()=>{const next=preference==='recusado'?'aceito':'recusado';try{localStorage.setItem(key,JSON.stringify({choice:next,until:Date.now()+ttl}));}catch(e){if(status)status.textContent='Não foi possível salvar sua preferência neste navegador.';return;}preference=next;if(preference==='recusado'){window[disabled]=true;clearAnalyticsCookies();}render();});
+}
 if(preference!=='recusado'&&eligible())start();else clearAnalyticsCookies();
 })();
