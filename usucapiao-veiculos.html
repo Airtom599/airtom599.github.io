@@ -14,12 +14,19 @@ html:not(.portal-contrast) .vehicle-checklist{background:#fff;color:#263238}
 .checklist-note{border-left:4px solid #b99a60;padding-left:12px}
 .checklist-actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
 .checklist-actions button,.checklist-jump{font:inherit;font-weight:700;border-radius:8px;padding:11px 18px;min-height:44px;cursor:pointer}
-.checklist-actions button:first-child,.checklist-jump{background:#24465e;color:#fff;border:1px solid #24465e}
+.checklist-jump{background:#24465e;color:#fff;border:1px solid #24465e}
+.checklist-actions .checklist-whatsapp,.checklist-whatsapp-link{display:inline-flex;align-items:center;justify-content:center;background:#167044;color:#fff;border:1px solid #167044;border-radius:8px;padding:11px 18px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.checklist-actions .checklist-whatsapp:hover,.checklist-whatsapp-link:hover{background:#105633;color:#fff}
+.vehicle-message-preview{border:1px solid #a9b6be;border-radius:10px;padding:16px;margin:16px 0}
+.vehicle-message-preview[hidden]{display:none!important}
+.vehicle-message-preview h3{margin:0 0 8px}
+.vehicle-message-preview pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.5;border:1px solid #a9b6be;padding:14px;border-radius:7px;max-height:24rem;overflow:auto}
+.checklist-actions :focus-visible,.vehicle-message-preview pre:focus-visible{outline:3px solid #b99a60;outline-offset:3px}
 .checklist-actions .checklist-secondary{background:transparent;color:inherit;border:1px solid currentColor}
 .checklist-jump{display:inline-block;text-decoration:none}
 .checklist-credit{font-size:.83rem;border-top:1px solid #a9b6be;padding-top:12px}
-@media(max-width:700px){.checklist-grid{grid-template-columns:minmax(0,1fr)}.checklist-actions button{width:100%}}
-@media print{body.print-vehicle-checklist> :not(main),body.print-vehicle-checklist main> :not(#checklist-documentos),body.print-vehicle-checklist .checklist-actions{display:none!important}body.print-vehicle-checklist main{padding:0!important}body.print-vehicle-checklist .vehicle-checklist{border:0;margin:0;padding:0;box-shadow:none}.doc-group{break-inside:avoid}.checklist-grid{display:block}.doc-group{margin:10px 0}.doc-check{padding:3px 0;font-size:11pt}.vehicle-checklist{font-size:11pt}.checklist-credit{font-size:9pt}}
+@media(max-width:700px){.checklist-grid{grid-template-columns:minmax(0,1fr)}.checklist-actions button,.checklist-whatsapp-link{width:100%}}
+@media print{.vehicle-message-preview{display:none!important}body.print-vehicle-checklist> :not(main),body.print-vehicle-checklist main> :not(#checklist-documentos),body.print-vehicle-checklist .checklist-actions{display:none!important}body.print-vehicle-checklist main{padding:0!important}body.print-vehicle-checklist .vehicle-checklist{border:0;margin:0;padding:0;box-shadow:none}.doc-group{break-inside:avoid}.checklist-grid{display:block}.doc-group{margin:10px 0}.doc-check{padding:3px 0;font-size:11pt}.vehicle-checklist{font-size:11pt}.checklist-credit{font-size:9pt}}
 </style></head><body><a class="skip-link" href="#conteudo-principal">Ir para o conteúdo</a><div aria-label="Opções de acessibilidade" class="portal-access" role="group"><span>Acessibilidade:</span><button aria-pressed="false" data-pref="fonte" type="button">A+ Texto</button><button aria-pressed="false" data-pref="contraste" type="button">Alto contraste</button><button data-reset="" type="button">Restaurar</button><button data-print="" type="button">Imprimir</button></div><header><strong>Airtom Fontana Advocacia</strong><nav aria-label="Navegação"><a href="index.html">Início</a> <a href="direito-sucessorio.html">Inventários e doações</a> <a href="index.html#areas">Áreas de atuação</a> <a href="artigos.html">Artigos</a> <a href="legislacao.html">Legislação</a> <a href="index.html#contato">Contato</a><a href="pesquisa.html">Pesquisar</a><a href="atendimento.html">Atendimento</a><a href="direitos-cidadao.html">Direitos do cidadão</a><a href="favoritos.html">Favoritos</a></nav></header><main id="conteudo-principal"><h1>Usucapião de veículos: carros, motos e caminhões</h1>
 <p><small>Direito Civil e Direito de Trânsito · atualização jurídica em 16/12/2026</small></p>
 <p>É possível adquirir a propriedade de um veículo por usucapião, quando a posse e os demais requisitos legais são demonstrados. O instituto pode ser útil quando o carro, a motocicleta ou o caminhão está registrado em nome de terceiro, e não há documentação hábil para a transferência normal. Não basta ter o veículo guardado, pagar IPVA ou esperar passar determinado tempo.</p>
@@ -42,15 +49,21 @@ html:not(.portal-contrast) .vehicle-checklist{background:#fff;color:#263238}
 <p class="checklist-kicker">Organização dos documentos</p>
 <h2 id="checklist-titulo">4. Checklist de documentos — usucapião de veículos</h2>
 <p>Marque o que já possui. A lista serve para organizar a análise do caso, não é uma relação obrigatória e a ausência de algum item não significa, por si só, impossibilidade de ajuizar a ação.</p>
-<div class="checklist-grid"><fieldset class="doc-group"><legend>1. Documentos pessoais</legend><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Documento de identificação com foto e CPF.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Comprovante de residência atualizado.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Informações de qualificação: estado civil, profissão e contatos.</span></label></fieldset>
-<fieldset class="doc-group"><legend>2. Identificação do veículo</legend><label class="doc-check"><input type="checkbox" autocomplete="off"><span>CRLV-e, CRV/DUT ou ATPV-e, se disponíveis.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Placa, RENAVAM, chassi, marca, modelo e ano.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Consulta atual do DETRAN/Senatran: titular registral, histórico disponível e eventuais restrições.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Fotos atuais do veículo e dos elementos de identificação, quando necessário.</span></label></fieldset>
-<fieldset class="doc-group"><legend>3. Provas da aquisição e do tempo de posse</legend><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Contrato, recibo, comprovante de pagamento ou outro documento de aquisição, se houver.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Mensagens, e-mails ou outros registros da negociação.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Comprovantes datados de IPVA, licenciamento, seguro, manutenção e reparos.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Notas fiscais de peças, serviços ou despesas que associem o possuidor ao veículo.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Fotos antigas ou registros de uso, guarda e conservação ao longo do tempo.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Nome e contato de testemunhas que conheçam a origem e a duração da posse.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Cronologia: quando e como recebeu o veículo, eventuais possuidores anteriores e períodos de cada posse.</span></label></fieldset>
-<fieldset class="doc-group"><legend>4. Situação do titular e impedimentos</legend><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Dados do titular registral e do vendedor, se conhecidos, e registros de tentativas de localização ou transferência.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Certidão de óbito e dados de inventário ou herdeiros, se o titular registral faleceu.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Consulta de gravames, financiamento, restrições judiciais ou administrativas e alertas de furto/roubo.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Documentos relativos a eventual oposição, disputa, notificação ou processo que envolva o veículo.</span></label></fieldset>
-<fieldset class="doc-group"><legend>5. Conforme o caso</legend><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Ata notarial, se útil para registrar fatos ou provas da posse.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Procuração para a atuação judicial, a ser preparada no atendimento profissional.</span></label><label class="doc-check"><input type="checkbox" autocomplete="off"><span>Comprovantes econômicos, caso seja necessário requerer justiça gratuita.</span></label></fieldset></div>
+<div class="checklist-grid"><fieldset class="doc-group"><legend>1. Documentos pessoais</legend><label class="doc-check" data-whatsapp="RG/CNH e CPF"><input type="checkbox" autocomplete="off"><span>Documento de identificação com foto e CPF.</span></label><label class="doc-check" data-whatsapp="Comprovante de residência"><input type="checkbox" autocomplete="off"><span>Comprovante de residência atualizado.</span></label><label class="doc-check" data-whatsapp="Dados de qualificação"><input type="checkbox" autocomplete="off"><span>Informações de qualificação: estado civil, profissão e contatos.</span></label></fieldset>
+<fieldset class="doc-group"><legend>2. Identificação do veículo</legend><label class="doc-check" data-whatsapp="CRLV-e, CRV/DUT ou ATPV-e"><input type="checkbox" autocomplete="off"><span>CRLV-e, CRV/DUT ou ATPV-e, se disponíveis.</span></label><label class="doc-check" data-whatsapp="Placa, RENAVAM e chassi (identificação)"><input type="checkbox" autocomplete="off"><span>Placa, RENAVAM, chassi, marca, modelo e ano.</span></label><label class="doc-check" data-whatsapp="Histórico e consulta DETRAN/Senatran"><input type="checkbox" autocomplete="off"><span>Consulta atual do DETRAN/Senatran: titular registral, histórico disponível e eventuais restrições.</span></label><label class="doc-check" data-whatsapp="Fotos atuais do veículo"><input type="checkbox" autocomplete="off"><span>Fotos atuais do veículo e dos elementos de identificação, quando necessário.</span></label></fieldset>
+<fieldset class="doc-group"><legend>3. Provas da aquisição e do tempo de posse</legend><label class="doc-check" data-whatsapp="Contrato, recibo ou pagamento da aquisição"><input type="checkbox" autocomplete="off"><span>Contrato, recibo, comprovante de pagamento ou outro documento de aquisição, se houver.</span></label><label class="doc-check" data-whatsapp="Mensagens da negociação"><input type="checkbox" autocomplete="off"><span>Mensagens, e-mails ou outros registros da negociação.</span></label><label class="doc-check" data-whatsapp="IPVA, licenciamento, seguro e manutenção"><input type="checkbox" autocomplete="off"><span>Comprovantes datados de IPVA, licenciamento, seguro, manutenção e reparos.</span></label><label class="doc-check" data-whatsapp="Notas fiscais de peças/serviços"><input type="checkbox" autocomplete="off"><span>Notas fiscais de peças, serviços ou despesas que associem o possuidor ao veículo.</span></label><label class="doc-check" data-whatsapp="Fotos antigas e registros de uso"><input type="checkbox" autocomplete="off"><span>Fotos antigas ou registros de uso, guarda e conservação ao longo do tempo.</span></label><label class="doc-check" data-whatsapp="Testemunhas da posse"><input type="checkbox" autocomplete="off"><span>Nome e contato de testemunhas que conheçam a origem e a duração da posse.</span></label><label class="doc-check" data-whatsapp="Cronologia e posses anteriores"><input type="checkbox" autocomplete="off"><span>Cronologia: quando e como recebeu o veículo, eventuais possuidores anteriores e períodos de cada posse.</span></label></fieldset>
+<fieldset class="doc-group"><legend>4. Situação do titular e impedimentos</legend><label class="doc-check" data-whatsapp="Dados do titular/vendedor e tentativas de transferência"><input type="checkbox" autocomplete="off"><span>Dados do titular registral e do vendedor, se conhecidos, e registros de tentativas de localização ou transferência.</span></label><label class="doc-check" data-whatsapp="Óbito, inventário ou herdeiros"><input type="checkbox" autocomplete="off"><span>Certidão de óbito e dados de inventário ou herdeiros, se o titular registral faleceu.</span></label><label class="doc-check" data-whatsapp="Consulta de gravames e restrições"><input type="checkbox" autocomplete="off"><span>Consulta de gravames, financiamento, restrições judiciais ou administrativas e alertas de furto/roubo.</span></label><label class="doc-check" data-whatsapp="Oposição, notificações ou processos"><input type="checkbox" autocomplete="off"><span>Documentos relativos a eventual oposição, disputa, notificação ou processo que envolva o veículo.</span></label></fieldset>
+<fieldset class="doc-group"><legend>5. Conforme o caso</legend><label class="doc-check" data-whatsapp="Ata notarial"><input type="checkbox" autocomplete="off"><span>Ata notarial, se útil para registrar fatos ou provas da posse.</span></label><label class="doc-check" data-whatsapp="Procuração"><input type="checkbox" autocomplete="off"><span>Procuração para a atuação judicial, a ser preparada no atendimento profissional.</span></label><label class="doc-check" data-whatsapp="Comprovantes para justiça gratuita"><input type="checkbox" autocomplete="off"><span>Comprovantes econômicos, caso seja necessário requerer justiça gratuita.</span></label></fieldset></div>
 <p class="checklist-note"><strong>Importante:</strong> na usucapião ordinária (3 anos), justo título e boa-fé devem ser demonstrados; na extraordinária (5 anos), a lei dispensa esses requisitos, mas exige prova de posse apta à aquisição. Pagamentos e despesas são indícios, não prova automática de propriedade. A ata notarial e a documentação complementar são avaliadas conforme o caso.</p>
 <p>Consulte as informações disponíveis nos canais oficiais do <a href="https://www.gov.br/pt-br/servicos/consultar-informacoes-sobre-restricoes-e-indicadores-de-veiculos">Portal Senatran</a> e do DETRAN competente, respeitando as exigências de acesso. Se não possuir dados do titular, o advogado poderá avaliar as diligências necessárias.</p>
-<p class="checklist-privacy">As marcações ficam somente nesta página e não são enviadas ao escritório. Não digite nem envie documentos pessoais ou dados sensíveis pelo formulário inicial do portal.</p>
-<div class="checklist-actions"><button type="button" id="print-vehicle-checklist">Imprimir checklist</button><button type="button" id="clear-vehicle-checklist" class="checklist-secondary">Desmarcar todos</button></div>
+<p class="checklist-privacy">As marcações ficam nesta página e não são enviadas automaticamente. Se desejar, revise e compartilhe somente a relação dos itens pelo WhatsApp profissional. Nenhum documento, número de identificação, foto ou dado preenchido é anexado. Evite enviar documentos pessoais ou informações sensíveis no primeiro contato.</p>
+<div class="checklist-actions"><button type="button" id="prepare-vehicle-whatsapp" class="checklist-whatsapp" aria-controls="vehicle-message-preview" aria-expanded="false">Enviar checklist pelo WhatsApp</button><button type="button" id="print-vehicle-checklist" class="checklist-secondary">Imprimir checklist</button><button type="button" id="clear-vehicle-checklist" class="checklist-secondary">Desmarcar todos</button></div>
+<div id="vehicle-message-preview" class="vehicle-message-preview" hidden>
+<h3 id="vehicle-message-title" tabindex="-1">Confira sua mensagem antes de enviar</h3>
+<p>Abra o WhatsApp para revisar novamente e confirmar o envio ao escritório. Os itens não marcados podem estar pendentes ou não se aplicar ao seu caso.</p>
+<pre id="vehicle-message-text" tabindex="0" aria-label="Prévia do checklist a enviar"></pre>
+<div class="checklist-actions"><a id="open-vehicle-whatsapp" class="checklist-whatsapp-link" rel="noopener noreferrer" target="_blank">Abrir WhatsApp</a><button type="button" id="close-vehicle-whatsapp" class="checklist-secondary">Fechar prévia</button></div>
+</div>
 <p class="checklist-credit">Airtom Fontana — OAB/RO 5907 · OAB/AC 5968<br>Conteúdo informativo · <a href="https://airtom599.github.io/usucapiao-veiculos.html">airtom599.github.io/usucapiao-veiculos.html</a></p>
 </section>
 <h2>5. Situações que exigem cautela</h2>
@@ -67,5 +80,59 @@ html:not(.portal-contrast) .vehicle-checklist{background:#fff;color:#263238}
 <p>Responsabilidade editorial: Airtom Fontana — OAB/RO 5907 · OAB/AC 5968. Conteúdo informativo; a solução depende da análise individual.</p>
 <p><a href="direito-civil.html">Direito Civil</a> · <a href="transito-cnh.html">Direito de Trânsito</a> · <a href="artigos.html">Biblioteca de artigos</a></p>
 </main><footer>Airtom Fontana — OAB/RO 5907 · OAB/AC 5968 · Alta Floresta D’Oeste, RO. Conteúdo informativo, sem promessa de resultados. · <a href="legislacao.html">Legislação oficial</a> · <a href="privacidade.html">Privacidade</a> · <a href="https://wa.me/5569999248336" rel="noopener noreferrer" target="_blank">WhatsApp profissional</a><p><a href="biblioteca-tematica.html">Biblioteca temática</a> · <a href="historico.html">Histórico e política editorial</a></p></footer><script>
-(()=>{const section=document.getElementById('checklist-documentos');if(!section)return;document.getElementById('print-vehicle-checklist').addEventListener('click',()=>{document.body.classList.add('print-vehicle-checklist');try{window.print();}finally{document.body.classList.remove('print-vehicle-checklist');}});document.getElementById('clear-vehicle-checklist').addEventListener('click',()=>{for(const item of section.querySelectorAll('input[type="checkbox"]'))item.checked=false;});})();
+(()=>{
+  const section=document.getElementById('checklist-documentos');if(!section)return;
+  const prepare=document.getElementById('prepare-vehicle-whatsapp');
+  const preview=document.getElementById('vehicle-message-preview');
+  const message=document.getElementById('vehicle-message-text');
+  const link=document.getElementById('open-vehicle-whatsapp');
+  const title=document.getElementById('vehicle-message-title');
+  const contact='5569999248336';
+  function compose(){
+    const marked=[],unmarked=[];
+    for(const row of section.querySelectorAll('.doc-check[data-whatsapp]')){
+      const input=row.querySelector('input[type="checkbox"]');
+      if(input)(input.checked?marked:unmarked).push(row.dataset.whatsapp);
+    }
+    return ['Olá! Gostaria de informações sobre usucapião de veículo.',
+      '*CHECKLIST DE DOCUMENTOS*',
+      '*Possuo ('+marked.length+'):*',
+      ...(marked.length?marked.map(x=>'✓ '+x):['Nenhum item marcado.']),
+      '',
+      '*Não marcados ('+unmarked.length+'):*',
+      ...(unmarked.length?unmarked.map(x=>'– '+x):['Todos os itens foram marcados.']),
+      '',
+      'Itens não marcados podem estar pendentes ou não se aplicar.',
+      'Aguardo orientações sobre os próximos passos.'].join('\n');
+  }
+  function refresh(){
+    const text=compose();
+    message.textContent=text;
+    link.href='https://wa.me/'+contact+'?text='+encodeURIComponent(text);
+  }
+  function closePreview(){
+    preview.hidden=true;
+    prepare.setAttribute('aria-expanded','false');
+    link.removeAttribute('href');
+    prepare.focus();
+  }
+  prepare.addEventListener('click',()=>{
+    refresh();
+    preview.hidden=false;
+    prepare.setAttribute('aria-expanded','true');
+    title.focus();
+  });
+  section.addEventListener('change',e=>{
+    if(e.target.matches('.doc-check input[type="checkbox"]')&&!preview.hidden)refresh();
+  });
+  document.getElementById('close-vehicle-whatsapp').addEventListener('click',closePreview);
+  document.getElementById('print-vehicle-checklist').addEventListener('click',()=>{
+    document.body.classList.add('print-vehicle-checklist');
+    try{window.print();}finally{document.body.classList.remove('print-vehicle-checklist');}
+  });
+  document.getElementById('clear-vehicle-checklist').addEventListener('click',()=>{
+    for(const item of section.querySelectorAll('input[type="checkbox"]'))item.checked=false;
+    if(!preview.hidden)refresh();
+  });
+})();
 </script></body></html>
